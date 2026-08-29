@@ -25,6 +25,8 @@ desktop.ini
 .idea/
 *.swp
 *~
+AGENTS.md
+
 
 # Results / large outputs (keep tracked results/ but ignore local runs)
 results_local/

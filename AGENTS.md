@@ -57,3 +57,4 @@ python simulator/wlan-80211/shyam_francis_WLAN_802_11_Performance_Simulator.py -
 
 - Full docs: `README.md` (TOC → Lab A/B, Architecture, Results, Troubleshooting)
 - Per-lab: `packet-tracer/Lab*/README.md`, `simulator/wlan-80211/README.md`
+opencode -s ses_fb1983dfdffeAtt42hCN6JrV28
