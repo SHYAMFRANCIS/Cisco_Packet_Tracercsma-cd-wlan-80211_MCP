@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+wlan_80211_plot.png
+*.log
+
+# Packet Tracer temp
+*.pka
+*.bak
+~$*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Results / large outputs (keep tracked results/ but ignore local runs)
+results_local/

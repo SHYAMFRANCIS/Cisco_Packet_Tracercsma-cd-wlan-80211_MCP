@@ -1,0 +1,39 @@
+{
+  "name": "Wireless LAN 802.11 Infrastructure \u2013 Performance Lab",
+  "file": "shyam_francis_WLAN_802_11.pkt (create manually per steps below)",
+  "devices": [
+    {
+      "id": "WRT300N",
+      "model": "WRT300N",
+      "role": "AP/Router",
+      "ssid": "CN-LAB-80211",
+      "channel": 6,
+      "auth": "WPA2-PSK"
+    },
+    {
+      "id": "Laptop1..10",
+      "model": "Laptop-PT",
+      "nic": "Linksys WPC300N",
+      "ip": "DHCP"
+    },
+    {
+      "id": "Server",
+      "model": "Server-PT",
+      "services": "HTTP/DHCP/DNS"
+    },
+    {
+      "id": "Switch",
+      "model": "2960",
+      "uplink": "WRT300N Internet port"
+    }
+  ],
+  "steps": [
+    "1. Place WRT300N + Server + Switch; connect Server->Switch->WRT300N Internet port (Copper Straight).",
+    "2. Place 5-30 Laptops; on each Desktop > PC Wireless > Connect to CN-LAB-80211.",
+    "3. WRT300N GUI: 192.168.0.1 > Wireless > SSID CN-LAB-80211, Ch 6, Mode Mixed, Channel Width 20MHz.",
+    "4. Generate traffic: Laptops > Web Browser -> Server HTTP (or Command Prompt > ping / tracert). For load, use Traffic Generator (Add Simple PDU).",
+    "5. Observe: Simulation Mode (filter 802.11) shows RTS/CTS, ACK, backoff; Realtime shows throughput in WRT300N > Wireless Statistics.",
+    "6. Vary n (5,10,20,30) and re-run \u2013 compare to simulator table (collision\u2191 thr\u2193, delay\u2191)."
+  ],
+  "mappings_to_simulator": "Laptop count = n; payload = HTTP packet size; rate = Wireless Mode (11g 54Mbps vs 11n 150Mbps)"
+}

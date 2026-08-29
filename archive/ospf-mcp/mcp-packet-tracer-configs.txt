@@ -1,0 +1,82 @@
+! ============================================================
+! Multi-LAN OSPF Network - Cisco IOS Configs for pt_send_raw / pt_ipc
+! Generated for MCP-Packet-Tracer deployment via pt_full_build
+! ============================================================
+
+! --- R1 (Router1 - 2911) ---
+hostname R1
+enable
+configure terminal
+interface GigabitEthernet0/0
+ ip address 192.168.10.1 255.255.255.0
+ description Link to SW1
+ no shutdown
+ exit
+interface Serial0/0/0
+ ip address 10.0.0.1 255.255.255.252
+ description WAN to R2 (DCE)
+ clock rate 64000
+ no shutdown
+ exit
+ip dhcp excluded-address 192.168.10.1 192.168.10.9
+ip dhcp pool LAN1_POOL
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 8.8.8.8
+ exit
+router ospf 1
+ router-id 1.1.1.1
+ network 192.168.10.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+ exit
+do write memory
+end
+
+! --- R2 (Router2 - 2911) ---
+hostname R2
+enable
+configure terminal
+interface GigabitEthernet0/0
+ ip address 192.168.20.1 255.255.255.0
+ description Link to SW2
+ no shutdown
+ exit
+interface Serial0/0/0
+ ip address 10.0.0.2 255.255.255.252
+ description WAN to R1
+ no shutdown
+ exit
+ip dhcp excluded-address 192.168.20.1 192.168.20.9
+ip dhcp pool LAN2_POOL
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ dns-server 8.8.8.8
+ exit
+router ospf 1
+ router-id 2.2.2.2
+ network 192.168.20.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+ exit
+do write memory
+end
+
+! --- SW1 / SW2 (2960-24TT) - No L3 config needed, default VLAN 1 ---
+! Ensure ports are access VLAN 1 and no shutdown (Packet Tracer default OK)
+
+! --- PC1-PC4: Set to DHCP (via pt_ipc or GUI: Desktop > IP Configuration > DHCP) ---
+
+! --- Verification commands for pt_read_cli (Phase 5) ---
+! R1# show ip interface brief
+! R1# show ip ospf neighbor  -> Expect State FULL/ - with 2.2.2.2
+! R1# show ip route          -> O routes for 192.168.20.0/24 via 10.0.0.2
+! R1# show ip dhcp binding   -> 192.168.10.10, .11 leased to PC1/PC2
+! R1# show running-config | section dhcp
+! PC1> ping 192.168.20.10     -> Across WAN via OSPF
+! Simulation: pt_simulation_mode -> trace ICMP PC1 -> SW1 -> R1 -> R2 -> SW2 -> PC3
+
+! --- Alternative iteration examples (if you change requirements in Phase 3) ---
+! VLAN variant: Replace LANs with VLAN10/VLAN20 + subinterfaces:
+!  interface Gig0/0.10; encapsulation dot1Q 10; ip address 192.168.10.1 255.255.255.0
+!  interface Gig0/0.20; encapsulation dot1Q 20; ip address 192.168.20.1 255.255.255.0
+! ACL variant: ip access-list extended BLOCK_LAN2; deny ip 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255
+! IPv6 variant: ipv6 unicast-routing; interface Gig0/0; ipv6 address 2001:DB8:10::1/64; ipv6 ospf 1 area 0
